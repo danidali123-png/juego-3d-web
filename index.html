@@ -1,0 +1,81 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#18251e">
+  <title>Crónicas del sol naciente</title>
+  <script type="module" crossorigin src="./assets/index-3dMCUZ3X.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DGldUnnC.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div class="vignette"></div>
+  <header class="hud">
+    <div class="brand"><span class="brand-mark">✦</span><span>CAMPAÑA <b>I</b></span></div>
+    <div class="distance"><small id="wave-label">CAPÍTULO I · OLEADA 1</small><strong id="distance">0 <i>m</i></strong><div class="progress"><span id="progress"></span></div></div>
+    <div class="stats">
+      <div class="unit-count"><small>UNIDADES</small><strong id="count">3</strong><span>◆</span></div>
+      <div class="unit-count"><small>BAJAS</small><strong id="kills">0</strong><span>⚔</span></div>
+      <div class="unit-count weapon-count"><small>ARMA · NIVEL</small><strong id="weapon-level">I</strong><span id="weapon-name">ARCO</span></div>
+    </div>
+  </header>
+  <div class="prompt" id="prompt">Elige una puerta y forma tu escuadra</div>
+  <button id="pause-open" class="pause-open" aria-label="Pausar partida">Ⅱ</button>
+  <div class="controls"><button id="left" class="move" aria-label="Mover izquierda">‹</button><button id="shoot" class="shoot">DISPARAR</button><button id="right" class="move" aria-label="Mover derecha">›</button><button id="guard" class="guard" aria-label="Mantener guardia">GUARDIA</button><button id="ability" class="ability" aria-label="Usar habilidad especial">KAMI</button></div>
+  <div class="keyboard-hint">MOVER <kbd>A</kbd><kbd>D</kbd> · DISPARO <kbd>ESPACIO</kbd> · GUARDIA <kbd>SHIFT</kbd> · KAMI <kbd>E</kbd></div>
+  <section class="cover" id="cover">
+    <div class="menu-panel" id="home-screen">
+      <div class="sun-mark"><span>戦</span></div>
+      <div class="overline">CRÓNICAS DEL SOL NACIENTE · CAPÍTULO I</div>
+      <h1>SENDA<br><em>SAKURA</em></h1>
+      <p>Un camino de honor. Una legión en marcha.<br>Elige tu arma y rompe el cerco del shogun.</p>
+      <div class="menu-meta"><span>影 · KAGE</span><span>刃 · HA</span><span>鎖 · KUSA</span></div>
+      <button id="challenge-open" class="start">MODO DESAFÍO <span>→</span></button>
+      <small class="menu-foot">CONTROLES: A / D · DISPARO: ESPACIO O BOTÓN</small>
+    </div>
+    <div class="select-panel hidden" id="select-screen">
+      <button id="character-back" class="back-button">← VOLVER</button>
+      <div class="overline">MODO DESAFÍO · ELIGE TU SENSHI</div>
+      <h2>¿QUIÉN GUÍA<br>LA ESCUADRA?</h2>
+      <div class="character-grid">
+        <button class="character-card selected" data-character="shuriken">
+          <span class="character-art art-shuriken"><b>影</b><i>✦</i></span>
+          <strong>KAGE</strong><small>EL NINJA</small><span class="weapon-tag">SHURIKEN · CADENCIA ALTA</span>
+        </button>
+        <button class="character-card" data-character="katana">
+          <span class="character-art art-katana"><b>刃</b><i>╱</i></span>
+          <strong>AKIRA</strong><small>EL RONIN</small><span class="weapon-tag">KATANA · DAÑO ALTO</span>
+        </button>
+        <button class="character-card" data-character="kusarigama">
+          <span class="character-art art-kusarigama"><b>鎖</b><i>〰</i></span>
+          <strong>REN</strong><small>EL CAMINANTE</small><span class="weapon-tag">KUSARIGAMA · ALCANCE MEDIO</span>
+        </button>
+      </div>
+      <p class="character-description" id="character-description">Shuriken rápido · Lluvia Ninja: descarga de daño sobre tu carril.</p>
+      <div class="skin-row"><small>ASPECTO</small><div id="skin-options" class="skin-options"></div></div>
+      <div class="upgrade-row"><span id="coin-bank">MONEDAS · 0</span><button type="button" data-upgrade="squad">ESCUADRA +1 <b id="upgrade-squad">—</b></button><button type="button" data-upgrade="damage">DAÑO +1 <b id="upgrade-damage">—</b></button><button type="button" data-upgrade="cadence">RITMO +1 <b id="upgrade-cadence">—</b></button></div>
+      <div class="select-footer"><span id="unlock-status">ARSENAL INICIAL · MEJORAS EN RUTA</span><button id="character-start" class="start">ENTRAR AL DESAFÍO <span>→</span></button></div>
+    </div>
+    <div class="result-panel hidden" id="result-screen">
+      <div class="sun-mark small-sun"><span>戦</span></div>
+      <div class="overline" id="cover-overline">CAMPAÑA · CAPÍTULO I</div>
+      <h2 id="result-title">EL PASO<br>DEL PINO</h2>
+      <p id="result-copy">Guía a tu escuadra por el paso de la frontera.</p>
+      <div class="mission-card"><span class="mission-icon">⚑</span><span><b id="mission-name">SENDA SAKURA</b><small id="mission-copy">850 m · 5 tramos · Patrullas</small></span><span class="mission-dots">I · II · III · IV · V</span></div>
+      <div class="loadout"><span>DESBLOQUEOS DE CAMPAÑA</span><b id="unlock-summary">Ninguno todavía</b><small id="record-summary">Completa tramos y derrota jefes para ganar títulos.</small></div>
+      <button id="restart" class="start">VOLVER A ELEGIR <span>→</span></button>
+      <small id="cover-foot">FLECHAS / A-D PARA MOVER · MANTÉN PULSADO PARA ACELERAR</small>
+    </div>
+  </section>
+  <section class="pause-layer hidden" id="pause-layer" aria-modal="true" role="dialog" aria-labelledby="pause-title">
+    <div class="pause-panel"><div class="overline">SENDA SAKURA · PAUSA</div><h2 id="pause-title">Toma aliento</h2><p id="pause-chapter">CAPÍTULO I</p>
+      <button id="resume-game" class="start">SEGUIR LA MARCHA <span>→</span></button>
+      <div class="pause-settings"><button id="sound-toggle" type="button">SONIDO: ACTIVADO</button><button id="quality-toggle" type="button">GRÁFICOS: ALTO</button></div>
+      <small>ESC / P PARA CONTINUAR</small>
+    </div>
+  </section>
+  <div id="toast" class="toast"></div>
+</body>
+</html>
+
